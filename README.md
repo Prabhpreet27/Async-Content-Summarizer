@@ -18,6 +18,7 @@ An asynchronous AI-powered summarization system that accepts raw text or webpage
 *  `.env.example` & configurable environment
 
 ------------------------
+<img width="912" height="169" alt="arch_diagram" src="https://github.com/user-attachments/assets/dd088f18-2577-4451-b9a8-b190daf4f832" />
 
 ## Architecture Overview
 
@@ -98,7 +99,11 @@ Expected O/P:
 PONG
 
 ------------------------
+**SYSTEM FLOW DIAGRAM**
 
+<img width="840" height="524" alt="system_network_workflow" src="https://github.com/user-attachments/assets/8f675a02-f1a7-4b90-9f15-6286b32a6c48" />
+
+------------------------
 ##  Run the System
 
 ### 1. Start FastAPI
