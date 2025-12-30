@@ -244,48 +244,6 @@ Handled cases:
 
 ------------------------
 
-##  Notes
-
-* Model forced to CPU (mac stability)
-* DB schema auto-created
-* SQLite used for assignment simplicity
-* Performer logs included
-
-------------------------
-
-## Author
-
-Built by **Prabhpreet Singh Sidana**
-For internship assignment swiggy ⚡
-
-------------------------
-
-FLOWCHART FOR REFERENCE OF WORKING FLOW
-
-A[Client / User] -->|Submit Text or URL| B[/ FastAPI: /submit /]
-B -->|Create Job + Save to DB| C[(SQLite DB)]
-B -->|Enqueue Job| D[[Redis Queue]]
-
-subgraph Worker Service
-E[Background Worker]
-E -->|Fetch Job| D
-E -->|Fetch Web Content if URL| F[BeautifulSoup Scraper]
-E -->|Summarize Text| G[HuggingFace Model]
-E -->|Update Result| C
-end
-
-A -->|Check Status| H[/ FastAPI: /status /]
-H --> C
-
-A -->|Get Result| I[/ FastAPI: /result /]
-I --> C
-
-subgraph Monitoring
-J[RQ Dashboard]
-J --> D
-J --> E
-end
-
 Flow Summary
 1️. User calls /submit
 accepts either:
@@ -309,4 +267,22 @@ summary
 original URL
 cached flag
 processing time in ms
+
+##  Notes
+
+* Model forced to CPU (mac stability)
+* DB schema auto-created
+* SQLite used for assignment simplicity
+* Performer logs included
+
+------------------------
+
+## Author
+
+Built by **Prabhpreet Singh Sidana**
+For internship assignment swiggy ⚡
+
+------------------------
+
+
 
